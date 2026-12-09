@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Keychron C1 Pro 8K — Siemens NX 2306 Editable Keymap &amp; Checklist</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-subtle: #f1f5f9;
+    --surface-hover: #f0f9ff;
+    --surface-bound: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --muted: #64748b;
+    --accent: #0891b2;
+    --accent-hover: #0e7490;
+    --accent-soft: #ecfeff;
+    --accent-border: #a5f3fc;
+    --pill-active-bg: #0f172a;
+    --pill-active-text: #ffffff;
+    --code-bg: #f8fafc;
+    --code-border: #cbd5e1;
+    --changed-bg: #fffbeb;
+    --changed-border: #fcd34d;
+    --changed-text: #b45309;
+    --ok-bg: #f0fdf4;
+    --ok-border: #bbf7d0;
+    --ok-text: #15803d;
+    --edit-bg: #ffffff;
+    --edit-border: #38bdf8;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-subtle: #1e293b;
+    --surface-hover: #172554;
+    --surface-bound: #0f172a;
+    --border: #1e293b;
+    --border-strong: #334155;
+    --text: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --muted: #94a3b8;
+    --accent: #06b6d4;
+    --accent-hover: #22d3ee;
+    --accent-soft: #083344;
+    --accent-border: #155e75;
+    --pill-active-bg: #06b6d4;
+    --pill-active-text: #082f49;
+    --code-bg: #0f172a;
+    --code-border: #334155;
+    --changed-bg: #451a03;
+    --changed-border: #b45309;
+    --changed-text: #fcd34d;
+    --ok-bg: #052e16;
+    --ok-border: #166534;
+    --ok-text: #86efac;
+    --edit-bg: #0f172a;
+    --edit-border: #06b6d4;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .topbar-inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .count-badge {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+  }
+
+  .edit-badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--changed-bg);
+    border: 1px solid var(--changed-border);
+    color: var(--changed-text);
+  }
+
+  .subtitle {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+  }
+
+  .progress-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 12px;
+    min-width: 195px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+
+  .progress-top span.val {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .progress-track {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--border-strong);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.15s;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-teal {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-teal:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #ffffff;
+  }
+
+  .btn-amber {
+    background: var(--changed-bg);
+    border-color: var(--changed-border);
+    color: var(--changed-text);
+  }
+
+  .btn-amber.active-edit {
+    background: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1 1 240px;
+  }
+
+  .search-box svg {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 8px 12px 8px 34px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.85rem;
+  }
+
+  .search-box input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.14);
+  }
+
+  select {
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .segmented {
+    display: inline-flex;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .layer-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .layer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .layer-pill:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .layer-pill.active {
+    background: var(--pill-active-bg);
+    border-color: var(--pill-active-bg);
+    color: var(--pill-active-text);
+  }
+
+  .layer-pill .pill-count {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+  }
+
+  .layer-pill.active .pill-count {
+    background: rgba(255, 255, 255, 0.16);
+    color: inherit;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    margin: 10px 0;
+    padding: 0 8px 32px;
+  }
+
+  .export-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .export-info {
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+  }
+
+  .export-info strong {
+    color: var(--text);
+  }
+
+  .export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .card-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .panel-header {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .panel-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 750;
+    font-size: 1rem;
+  }
+
+  .panel-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mod-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.77rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+  }
+
+  .stat-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.77rem;
+    padding: 3px 10px;
+    border-radius: 7px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  thead th {
+    background: var(--surface-subtle);
+    color: var(--muted);
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 10px 11px;
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+
+  thead th.sortable {
+    cursor: pointer;
+  }
+
+  thead th.sortable:hover {
+    color: var(--accent);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+  }
+
+  tbody tr:hover {
+    background: var(--surface-hover);
+  }
+
+  tbody tr.bound-row {
+    background: var(--surface-bound);
+  }
+
+  body:not(.is-editing) tbody tr.bound-row .cmd-title {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  body:not(.is-editing) tbody tr.bound-row .shortcut-code {
+    opacity: 0.65;
+  }
+
+  td {
+    padding: 9px 11px;
+    vertical-align: middle;
+  }
+
+  input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .layer-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+  }
+
+  .keycap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 750;
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+
+  .cmd-title {
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+  }
+
+  .cmd-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .cue-text {
+    color: var(--text-secondary);
+    font-size: 0.83rem;
+  }
+
+  .shortcut-code {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 650;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .menu-loc {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .remark-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    line-height: 1.35;
+  }
+
+  .remark-changed {
+    background: var(--changed-bg);
+    border: 1px solid var(--changed-border);
+    color: var(--changed-text);
+  }
+
+  .remark-ok {
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    color: var(--ok-text);
+  }
+
+  /* Inline Editable Inputs */
+  .cell-input {
+    width: 100%;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--edit-border);
+    background: var(--edit-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+  }
+
+  .cell-input.mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.77rem;
+  }
+
+  .cell-input.key-edit {
+    width: 46px;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 750;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  .cell-select {
+    padding: 5px 6px;
+    font-size: 0.78rem;
+    border-radius: 6px;
+    border: 1px solid var(--edit-border);
+    background: var(--edit-bg);
+    color: var(--text);
+  }
+
+  .del-row-btn {
+    background: transparent;
+    border: 1px solid #fca5a5;
+    color: #ef4444;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .del-row-btn:hover {
+    background: #ef4444;
+    color: #ffffff;
+  }
+
+  .f1-banner {
+    padding: 18px 20px;
+    background: var(--surface-subtle);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  /* Modal for Google Sites / Canva Embed Code */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 90;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    max-width: 760px;
+    width: 100%;
+    padding: 20px 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .modal-box h2 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+  }
+
+  .modal-box p, .modal-box ol {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0 0 12px;
+  }
+
+  .modal-box textarea {
+    width: 100%;
+    height: 170px;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.74rem;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 24px;
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px 16px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.2s;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media print {
+    .topbar, .panel-actions, .export-bar { display: none !important; }
+    .container { padding: 0; }
+    .card-panel { box-shadow: none; border: 1px solid #ccc; }
+    tbody tr.bound-row .cmd-title { text-decoration: none; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-left">
+        <div class="brand-logo" title="Keychron C1 Pro 8K + Siemens NX 2306">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+            <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+            <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/>
+            <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+          </svg>
+        </div>
+        <div class="title-wrap">
+          <h1>
+            Keychron C1 Pro 8K — Siemens NX 2306 Editable Keymap &amp; Checklist
+            <span class="count-badge" id="totalCountBadge">152 Commands</span>
+            <span class="edit-badge" id="editModeIndicator" style="display:none;">✎ Edit Mode Active (Auto-Saving)</span>
+          </h1>
+          <div class="subtitle">
+            Click <strong>Edit Table</strong> to customize any key, command, cue, or menu path—then export directly to <strong>Google Sites</strong>, <strong>Canva</strong>, <strong>CSV</strong>, or <strong>index.html</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="progress-card">
+          <div class="progress-top">
+            <span>Bound in NX</span>
+            <span class="val" id="progressText">0 / 152 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-amber" id="editToggleBtn" onclick="toggleEditMode()">✎ Edit Table</button>
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Switch Day / Night Mode">&#9790;</button>
+        <button class="btn btn-teal" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Search layers, keys, commands, shortcuts, menu paths, or notes..." oninput="renderTable()" />
+      </div>
+
+      <select id="sortSelect" onchange="renderTable()" title="Sort order">
+        <option value="CHECKED_TOP_UNCHECKED_BOTTOM" selected>Sort: Checked First (Unselected at Bottom)</option>
+        <option value="UNCHECKED_TOP_CHECKED_BOTTOM">Sort: Unselected First (Checked at Bottom)</option>
+        <option value="LAYER_KEY">Sort: Layer &amp; Key (A &rarr; Z)</option>
+        <option value="CMD_AZ">Sort: Command Name (A &rarr; Z)</option>
+      </select>
+
+      <div class="segmented" role="group">
+        <button class="seg-btn active" id="seg-ALL" onclick="setStatusFilter('ALL')">All</button>
+        <button class="seg-btn" id="seg-UNBOUND" onclick="setStatusFilter('UNBOUND')">Unbound Only</button>
+        <button class="seg-btn" id="seg-BOUND" onclick="setStatusFilter('BOUND')">Bound Only</button>
+      </div>
+    </div>
+
+    <div class="layer-pills" id="layerPills"></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="export-bar">
+    <div class="export-info">
+      <strong>Publish / Export Your Customized Table:</strong> Bake all your table edits &amp; checkboxes into a standalone file for <strong>Google Sites</strong>, <strong>Canva</strong>, <strong>GitHub Pages</strong>, or <strong>Excel/Sheets</strong>.
+    </div>
+    <div class="export-actions">
+      <button class="btn btn-teal" onclick="openEmbedModal()">&#128203; Google Sites / Canva Embed Code</button>
+      <button class="btn" onclick="downloadBakedHtml()">&#11015; Download Updated index.html</button>
+      <button class="btn" onclick="exportCsv()">&#128196; Export CSV (Canva / Sheets)</button>
+    </div>
+  </div>
+
+  <div class="card-panel" id="mainCardPanel">
+    <div class="panel-header">
+      <div class="panel-title-group">
+        <div class="panel-title">
+          <span class="dot" id="layerDot" style="background:#0891b2; width:10px; height:10px;"></span>
+          <span id="layerHeading">All Layers — Complete Keychron C1 Pro 8K &amp; NX 2306 Keymap</span>
+        </div>
+        <div class="panel-badges">
+          <span class="mod-pill" id="layerModBadge">100% Letter Keys | Editable Table</span>
+          <span class="stat-pill" id="layerBoundBadge">0 / 152 bound</span>
+          <div class="panel-actions" style="display:inline-flex; gap:7px; flex-wrap:wrap;">
+            <button class="btn" id="addRowBtn" style="display:none;" onclick="addNewRow()">+ Add Command Row</button>
+            <button class="btn" id="markLayerBtn" onclick="markCurrentLayerBound(true)">Mark Layer Bound</button>
+            <button class="btn" id="unmarkLayerBtn" onclick="markCurrentLayerBound(false)">Unmark Layer</button>
+            <button class="btn" onclick="resetEditsToDefault()" title="Restore original v4 table data">Reset Edits</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="f1InfoBox" class="f1-banner" style="display:none;">
+      <strong>F1 — Base / Default Windows Layout (White RGB Backlight):</strong> Standard QWERTY typing with zero macro interception. All native Siemens NX defaults remain active on <strong>F1</strong> (and on all unbound keys across <strong>F2–F8</strong>): <kbd>Ctrl+S</kbd> Save, <kbd>Ctrl+C</kbd>/<kbd>V</kbd>/<kbd>X</kbd> Copy/Paste/Cut, <kbd>Ctrl+Z</kbd>/<kbd>Y</kbd> Undo/Redo, <kbd>Ctrl+B</kbd> Hide, <kbd>Ctrl+W</kbd> Show &amp; Hide, <kbd>Ctrl+F</kbd> Fit, <kbd>Ctrl+J</kbd> Object Display, <kbd>Ctrl+E</kbd> Expressions, <kbd>Ctrl+H</kbd> Section, <kbd>Ctrl+L</kbd> Layers, <kbd>F8</kbd> Orient/Snap View, and <kbd>Fn + F1..F12</kbd> for standard function keys.
+    </div>
+
+    <div class="table-scroll" id="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="sortable" style="width:68px;" onclick="toggleSortChecked()">Bound &#8693;</th>
+            <th style="width:76px;">Layer</th>
+            <th style="width:64px;">Key</th>
+            <th style="width:235px;">NX Command &amp; ID</th>
+            <th style="width:185px;">Use / Mnemonic Cue</th>
+            <th style="width:195px;">NX Shortcut Sent</th>
+            <th style="width:255px;">NX 2306 Customize (Ctrl+1) Menu</th>
+            <th>Notes / Remarks</th>
+            <th id="delColHeader" style="width:52px; display:none;">Del</th>
+          </tr>
+        </thead>
+        <tbody id="cmdBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for Google Sites & Canva Embed -->
+<div class="modal-backdrop" id="embedModal" onclick="if(event.target===this) closeEmbedModal()">
+  <div class="modal-box">
+    <h2>Embed Your Customized Table in Google Sites or Canva</h2>
+    <p>This generated HTML snippet contains <strong>all your latest table edits and checkmarks</strong> built in—no external hosting required.</p>
+    <ol>
+      <li>Click <strong>Copy Embed HTML</strong> below.</li>
+      <li><strong>In Google Sites:</strong> Open your site &rarr; right sidebar <strong>Insert &rarr; Embed</strong> &rarr; choose the <strong>Embed code</strong> tab &rarr; paste (<kbd>Ctrl+V</kbd>) &rarr; click <strong>Next &rarr; Insert</strong>.</li>
+      <li><strong>In Canva:</strong> Open your design/website &rarr; left sidebar <strong>Apps &rarr; Embed</strong> &rarr; paste the HTML code (or upload the <strong>CSV</strong> file into a Canva table/sheet).</li>
+    </ol>
+    <textarea id="embedCodeArea" readonly></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn" onclick="closeEmbedModal()">Close</button>
+      <button class="btn btn-teal" onclick="copyEmbedCode()">Copy Embed HTML</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast">Saved!</div>
+
+<script>
+const DEFAULT_DATA = [["F2", "A", "Top Selection Priority - Face", "UG_SEL_FACE_PRIORITY", "Priority: fAce (1st/2nd)", "Ctrl + Alt + A", "Selection > Selection Priority > Top Selection Priority - Face", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "B", "Top Selection Priority - Body", "UG_SEL_BODY_PRIORITY", "Priority: Body (1st)", "Ctrl + Alt + B", "Selection > Selection Priority > Top Selection Priority - Body", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "C", "Top Selection Priority - Component", "UG_SEL_COMPONENT_PRIORITY", "Priority: Component (1st)", "Ctrl + Alt + C", "Selection > Selection Priority > Top Selection Priority - Component", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "D", "Deselect All", "UG_SEL_DESELECT_ALL", "Deselect all (1st)", "Ctrl + Alt + D", "Selection > Selection Actions > Deselect All", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "E", "Top Selection Priority - Edge", "UG_SEL_EDGE_PRIORITY", "Priority: Edge (1st)", "Ctrl + Alt + E", "Selection > Selection Priority > Top Selection Priority - Edge", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "F", "Top Selection Priority - Feature", "UG_SEL_FEATURE_PRIORITY", "Priority: Feature (1st)", "Ctrl + Alt + F", "Selection > Selection Priority > Top Selection Priority - Feature", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "G", "Drag and Drop between Windows", "UG_SEL_DRAG_DROP", "draG & drop", "Ctrl + Alt + G", "Edit > Drag and Drop between Windows", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "H", "Allow Selection of Hidden Wireframe", "UG_SEL_OBSCURED", "Hidden wireframe (1st)", "Ctrl + Alt + H", "Selection > Allow Selection of Hidden Wireframe", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "I", "Enable Snap Point", "UG_INFER_MASTER", "Infer / Snap Master ON (1st)", "Ctrl + Alt + I", "Selection > Snap Point > Enable Snap Point", "CHANGED", "Moved F3 (N) \u2192 F2 (I) | Shortcut: Ctrl + Alt + I (eliminates number key)"], ["F2", "J", "Object Display...", "UG_EDIT_OBJECT_DISPLAY", "obJect display (Ctrl+J)", "Ctrl + Alt + J", "Edit > Object Display...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "K", "Clip Section", "UG_VIEW_SECTIONING_TOGGLE", "Klip section", "Ctrl + Alt + K", "View > Section > Clip Section", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "L", "Open... (Layout)", "UG_LAYOUT_OPEN", "open Layout (1st)", "Ctrl + Alt + L", "View > Layout > Open...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "M", "Open in New Window", "UG_VIEW_OPEN_IN_NEW_WINDOW", "Multi-window (1st)", "Ctrl + Alt + M", "View > Open in New Window", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "N", "Find in Navigator", "UG_SEL_FIND_IN_NAV", "find in Navigator (matches F8)", "Ctrl + Alt + N", "Selection > Find in Navigator", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "O", "Reset Orientation", "UG_VIEW_RESET_ORIENTATION", "reset Orientation (1st)", "Ctrl + Alt + O", "View > Reset Orientation", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "P", "Paste Special...", "UG_EDIT_PASTE_SPECIAL", "Paste special (1st)", "Ctrl + Alt + P", "Edit > Paste Special...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "Q", "Clear Snap Point", "UG_INFER_RESET", "Quit / Clear Snap (paired w/ I)", "Ctrl + Alt + Q", "Selection > Snap Point > Clear Snap Point", "CHANGED", "Moved F3 (4) \u2192 F2 (Q) | Shortcut: Ctrl + Alt + Q (eliminates number key)"], ["F2", "R", "Reset Filters", "UG_SEL_RESET", "Reset filters (1st)", "Ctrl + Alt + R", "Selection > General Selection Filters > Reset Filters", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "S", "Edit Section...", "UG_VIEW_SECTIONING", "edit Section (1st)", "Ctrl + Alt + S", "View > Section > Edit Section...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "T", "Detailed Filtering...", "UG_SEL_DETAIL_FILTERING", "deTailed filtering", "Ctrl + Alt + T", "Selection > General Selection Filters > Detailed Filtering...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "U", "Up One Level", "UG_SEL_UP_ONE_LEVEL", "Up one level (1st)", "Ctrl + Alt + U", "Selection > Up One Level", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "V", "Fit View to Selection", "UG_SEL_FIT_VIEW", "fit View to selection (1st)", "Ctrl + Alt + V", "View > Operation > Fit View to Selection", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "W", "WAVE Geometry Linker...", "UG_ASSY_WAVE_LINKER", "WAVE Linker (all layers)", "Ctrl + Alt + W", "Insert > Associative Copy > WAVE Geometry Linker...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "X", "3D Box Selection", "UG_SEL_BOX_SELECTION", "3D boX selection", "Ctrl + Alt + X", "Selection > Multi-Select Gesture > 3D Box Selection", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "Y", "Copy Display", "UG_EDIT_COPY_DISPLAY", "copY display", "Ctrl + Alt + Y", "Edit > Copy Display", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F2", "Z", "Fit to Section", "UG_VIEW_FIT_TO_SECTIONING", "fit to section (Z)", "Ctrl + Alt + Z", "View > Fit to Section", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "A", "Arc Center", "UG_INFER_CENTER", "Snap 1st letter: Arc", "Ctrl + Shift + Alt + A", "Selection > Snap Point > Arc Center", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "B", "Persistent Relations Browser...", "NX_SKETCH_RELATIONS_BROWSER", "relations Browser (1st)", "Ctrl + Shift + Alt + B", "Sketch Tab > Solve > Persistent Relations Browser...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "C", "Make Coincident", "NX_SKETCH_COINCIDENT", "Coincident (NX single-key C)", "Ctrl + Shift + Alt + C", "Sketch Tab > Solve / Constraint > Coincident", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "D", "Edit Sketch...", "UG_MODELING_EDIT_SKETCH", "eDit sketch", "Ctrl + Shift + Alt + D", "Edit > Feature > Edit Sketch...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "E", "Equal Length / Equal Radius", "NX_SKETCH_EQUAL", "Equal (NX single-key E)", "Ctrl + Shift + Alt + E", "Sketch Tab > Solve / Constraint > Equal Length / Radius", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "F", "Point on Face", "UG_INFER_SURF", "Snap 1st letter: Face", "Ctrl + Shift + Alt + F", "Selection > Snap Point > Point on Face", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "G", "Geometric Constraints...", "UG_SKETCH_CONSTRAINTS", "Geometric constraints (1st)", "Ctrl + Shift + Alt + G", "Insert > Sketch Constraint > Geometric Constraints...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "H", "Horizontal Constraint", "NX_SKETCH_HORIZONTAL", "Horizontal (NX single-key H)", "Ctrl + Shift + Alt + H", "Sketch Tab > Solve / Constraint > Horizontal", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "I", "Intersection (Snap)", "UG_INFER_INTER", "Snap 1st letter: Intersection", "Ctrl + Shift + Alt + I", "Selection > Snap Point > Intersection", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "J", "Ignore Relation", "NX_SKETCH_IGNORE_RELATION", "ignore relation (J)", "Ctrl + Shift + Alt + J", "Sketch Tab > Solve > Ignore Relation", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "K", "Collinear Constraint", "NX_SKETCH_COLLINEAR", "Kollinear constraint", "Ctrl + Shift + Alt + K", "Sketch Tab > Solve / Constraint > Collinear", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "L", "Perpendicular Constraint", "NX_SKETCH_PERPENDICULAR", "Perpendicular (NX single-key L)", "Ctrl + Shift + Alt + L", "Sketch Tab > Solve / Constraint > Perpendicular", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "M", "Midpoint", "UG_INFER_MID", "Snap 1st letter: Midpoint", "Ctrl + Shift + Alt + M", "Selection > Snap Point > Midpoint", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "N", "End Point", "UG_INFER_END", "Snap 2nd letter: eNd (E=Equal)", "Ctrl + Shift + Alt + N", "Selection > Snap Point > End Point", "CHANGED", "Key 7 \u2192 N | Shortcut: Ctrl + Shift + Alt + N (2nd-letter Snap rule, zero numbers)"], ["F3", "O", "Control Point", "UG_INFER_CONTROL", "Snap 2nd letter: cOntrol (C=Coinc)", "Ctrl + Shift + Alt + O", "Selection > Snap Point > Control Point", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "P", "Parallel Constraint", "NX_SKETCH_PARALLEL", "Parallel (NX single-key P)", "Ctrl + Shift + Alt + P", "Sketch Tab > Solve / Constraint > Parallel", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "Q", "Quadrant Point", "UG_INFER_QUAD", "Snap 1st letter: Quadrant", "Ctrl + Shift + Alt + Q", "Selection > Snap Point > Quadrant Point", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "R", "Create Persistent Relations", "NX_SKETCH_CREATE_RELATIONS", "create Relations (1st)", "Ctrl + Shift + Alt + R", "Sketch Tab > Solve > Create Persistent Relations", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "S", "Sketch", "UG_CREATE_SKETCH", "Sketch (NX single-key S)", "Ctrl + Shift + Alt + S", "Insert > Sketch", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "T", "Make Tangent", "NX_SKETCH_TANGENT", "Tangent (NX single-key T)", "Ctrl + Shift + Alt + T", "Sketch Tab > Solve / Constraint > Tangent", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "U", "Point on Curve", "UG_INFER_CURVE", "Snap 2nd letter: cUrve (C=Coinc)", "Ctrl + Shift + Alt + U", "Selection > Snap Point > Point on Curve", "CHANGED", "Key 5 \u2192 U | Shortcut: Ctrl + Shift + Alt + U (2nd-letter Snap rule, zero numbers)"], ["F3", "V", "Vertical Constraint", "NX_SKETCH_VERTICAL", "Vertical (NX single-key V)", "Ctrl + Shift + Alt + V", "Sketch Tab > Solve / Constraint > Vertical", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "W", "WAVE Geometry Linker...", "UG_ASSY_WAVE_LINKER", "WAVE Linker (all layers)", "Ctrl + Shift + Alt + W", "Insert > Associative Copy > WAVE Geometry Linker...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "X", "Existing Point", "UG_INFER_EXIST", "Snap 2nd letter: eXisting (E=Equal)", "Ctrl + Shift + Alt + X", "Selection > Snap Point > Existing Point", "CHANGED", "Key 3 \u2192 X | Shortcut: Ctrl + Shift + Alt + X (2nd-letter Snap rule, zero numbers)"], ["F3", "Y", "Make Symmetric", "NX_SKETCH_SYMMETRIC", "sYmmetric (2nd letter)", "Ctrl + Shift + Alt + Y", "Sketch Tab > Solve / Constraint > Symmetric", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F3", "Z", "Relax Dimensions / Relations", "NX_SKETCH_RELAX", "relaX dimensions", "Ctrl + Shift + Alt + Z", "Sketch Tab > Solve > Relax Dimensions / Relations", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "A", "Edit Parameters...", "UG_MODELING_EDIT_FEATURE_PARMS", "edit pArameters", "Alt + Shift + A", "Edit > Feature > Edit Parameters...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "B", "Edge Blend...", "UG_MODELING_BLEND_FEATURE", "edge Blend (1st)", "Alt + Shift + B", "Insert > Detail Feature > Edge Blend...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "C", "Chamfer...", "UG_MODELING_CHAMFER_FEATURE", "Chamfer (1st)", "Alt + Shift + C", "Insert > Detail Feature > Chamfer...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "D", "Datum Plane...", "UG_MODELING_DATUM_PLANE", "Datum plane (1st)", "Alt + Shift + D", "Insert > Datum/Point > Datum Plane...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "E", "Extract Geometry...", "UG_MODELING_EXTRACT_GEOMETRY", "Extract geometry (1st)", "Alt + Shift + E", "Insert > Associative Copy > Extract Geometry...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "F", "Transform...", "UG_EDIT_TRANSFORM", "transForm", "Alt + Shift + F", "Edit > Transform...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "G", "Pattern Body...", "UG_MODELING_PATTERN_BODY", "pattern body (Group)", "Alt + Shift + G", "Insert > Associative Copy > Pattern Body...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "H", "Hole...", "UG_MODELING_HOLE_FEATURE", "Hole (1st, matches F5 H)", "Alt + Shift + H", "Insert > Design Feature > Hole...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "I", "Intersect...", "UG_MODELING_INTERSECT_FEATURE", "Intersect (1st, matches F3/F6)", "Alt + Shift + I", "Insert > Combine > Intersect...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "J", "Make Current Feature", "UG_MODELING_SHOW_MAKE_CURRENT", "make current (J)", "Alt + Shift + J", "Edit > Feature > Make Current Feature", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "K", "Split Body...", "UG_MODELING_SPLIT_FEATURE", "split / Kut body", "Alt + Shift + K", "Insert > Trim > Split Body...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "L", "Shell...", "UG_MODELING_HOLLOW_FEATURE", "shelL", "Alt + Shift + L", "Insert > Offset/Scale > Shell...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "M", "Move Object...", "UG_EDIT_MOVE_OBJECT", "Move (1st, matches F5/F8)", "Alt + Shift + M", "Edit > Move Object...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "N", "Mirror Geometry...", "UG_MODELING_TRANSCOPY", "mirror (next to M)", "Alt + Shift + N", "Insert > Associative Copy > Mirror Geometry...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "O", "Point...", "UG_CURVE_ASSO_POINT", "pOint (2nd letter)", "Alt + Shift + O", "Insert > Datum/Point > Point...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "P", "Pattern Geometry...", "UG_MODELING_PATTERNGEOMETRY", "Pattern (1st, matches F5/F8)", "Alt + Shift + P", "Insert > Associative Copy > Pattern Geometry...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "Q", "Unsuppress...", "UG_MODELING_EDIT_FEATURE_UNSUPPRESS", "Unsuppress (matches F8)", "Alt + Shift + Q", "Edit > Feature > Unsuppress...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "R", "Revolve...", "UG_MODELING_REVOLVED_FEATURE", "Revolve (1st)", "Alt + Shift + R", "Insert > Design Feature > Revolve...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "S", "Suppress...", "UG_MODELING_EDIT_FEATURE_SUPPRESS", "Suppress (1st, matches F8)", "Alt + Shift + S", "Edit > Feature > Suppress...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "T", "Trim Body...", "UG_MODELING_TRIM_FEATURE", "Trim (1st, matches F6)", "Alt + Shift + T", "Insert > Trim > Trim Body...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "U", "Unite...", "UG_MODELING_UNITE_FEATURE", "Unite (1st)", "Alt + Shift + U", "Insert > Combine > Unite...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "V", "Subtract...", "UG_MODELING_SUBTRACT_FEATURE", "carVe / subtract", "Alt + Shift + V", "Insert > Combine > Subtract...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "W", "WAVE Geometry Linker...", "UG_ASSY_WAVE_LINKER", "WAVE Linker (all layers)", "Alt + Shift + W", "Insert > Associative Copy > WAVE Geometry Linker...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "X", "Extrude...", "UG_MODELING_EXTRUDED_FEATURE", "Extrude (NX default X)", "Alt + Shift + X", "Insert > Design Feature > Extrude...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "Y", "Feature Replay...", "UG_MODELING_FEATURE_REPLAY", "replaY feature", "Alt + Shift + Y", "Tools > Update > Feature Replay...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F4", "Z", "Expressions...", "UG_INSERT_DLEXPRESSION", "expressions (Z)", "Alt + Shift + Z", "Tools > Expressions...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "A", "Reattach Sketch...", "UG_MODELING_REATTACH_SKETCH", "reAttach sketch (2nd/3rd)", "Ctrl + Shift + A", "Edit > Feature > Reattach Sketch...", "CHANGED", "Moved F3 (1) \u2192 F5 (A) | Shortcut: Ctrl + Shift + A (eliminates number key)"], ["F5", "C", "Make Coplanar...", "UG_ADM_COPLANAR_FEATURE", "Coplanar (1st)", "Ctrl + Shift + C", "Insert > Synchronous Modeling > Relate > Make Coplanar...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "D", "Delete Face...", "UG_MODELING_DELETE_FACE", "Delete face (1st)", "Ctrl + Shift + D", "Insert > Synchronous Modeling > Delete Face...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "E", "Make Perpendicular...", "UG_ADM_PERPENDICULAR_FEATURE", "pErpendicular (2nd)", "Ctrl + Shift + E", "Insert > Synchronous Modeling > Relate > Make Perpendicular...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "F", "Select Similar Faces...", "UG_SEL_SELECT_SIMILAR_FACES", "similar Faces (1st)", "Ctrl + Shift + F", "Selection > Select Similar Faces...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "G", "Group Face...", "UG_ADM_GROUP_FACE_FEATURE", "Group face (1st)", "Ctrl + Shift + G", "Insert > Synchronous Modeling > Group Face...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "H", "Resize Hole...", "UG_ADM_RESIZE_HOLE_FEATURE", "resize Hole (1st, matches F4)", "Ctrl + Shift + H", "Insert > Synchronous Modeling > Detail Feature > Resize Hole...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "I", "Feature Dimension...", "UG_EDIT_FEATURE_DIMENSION", "feature dImension (2nd)", "Ctrl + Shift + I", "Edit > Feature > Feature Dimension...", "CHANGED", "Moved F4 (1) \u2192 F5 (I) | Shortcut: Ctrl + Shift + I (eliminates number key)"], ["F5", "L", "Make Parallel...", "UG_ADM_PARALLEL_FEATURE", "paralleL", "Ctrl + Shift + L", "Insert > Synchronous Modeling > Relate > Make Parallel...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "M", "Move Face...", "UG_ADM_MOVE_FACE_FEATURE", "Move (1st, matches F4/F8)", "Ctrl + Shift + M", "Insert > Synchronous Modeling > Move Face...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "N", "Concentric Constraint", "NX_SKETCH_CONCENTRIC", "coNcentric (3rd letter)", "Ctrl + Shift + N", "Sketch Tab > Solve / Constraint > Concentric", "CHANGED", "Moved F3 (6) \u2192 F5 (N) | Shortcut: Ctrl + Shift + N (eliminates number key)"], ["F5", "O", "Offset Region...", "UG_ADM_OFFSET_REGION_FEATURE", "Offset (1st, matches F6/F7)", "Ctrl + Shift + O", "Insert > Synchronous Modeling > Offset Region...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "P", "Resize Pattern...", "UG_ADM_RESIZE_PATTERN_FEATURE", "Pattern (1st, matches F4/F8)", "Ctrl + Shift + P", "Insert > Synchronous Modeling > Detail Feature > Resize Pattern...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "R", "Replace Face...", "UG_MODELING_REPLACE_FACE", "Replace (1st, matches F8)", "Ctrl + Shift + R", "Insert > Synchronous Modeling > Replace Face...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "S", "Make Symmetric...", "UG_ADM_SYMMETRIC_FEATURE", "Symmetric (1st)", "Ctrl + Shift + S", "Insert > Synchronous Modeling > Relate > Make Symmetric...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "T", "Make Tangent...", "UG_ADM_TANGENT_FEATURE", "Tangent (1st, matches F3)", "Ctrl + Shift + T", "Insert > Synchronous Modeling > Relate > Make Tangent...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "V", "Orient View to Sketch", "UG_SKETCH_ORIENT_VIEW_TO_SKETCH", "orient View to sketch (1st)", "Ctrl + Shift + V", "View > Orient View to Sketch", "CHANGED", "Moved F3 (2) \u2192 F5 (V) | Shortcut: Ctrl + Shift + V (eliminates number key)"], ["F5", "W", "WAVE Geometry Linker...", "UG_ASSY_WAVE_LINKER", "WAVE Linker (all layers)", "Ctrl + Shift + W", "Insert > Associative Copy > WAVE Geometry Linker...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F5", "X", "Make Coaxial...", "UG_ADM_COAXIAL_FEATURE", "coaXial (4th letter)", "Ctrl + Shift + X", "Insert > Synchronous Modeling > Relate > Make Coaxial...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "A", "Algorithmic Feature...", "UG_MODELING_ALGORITHMIC_FEATURE", "Algorithmic feature (1st)", "Ctrl + Alt + F1", "Insert > Design Feature > Algorithmic Feature...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "B", "Bridge... (Curve)", "UG_CURVE_BRIDGE", "Bridge curve (1st)", "Ctrl + Alt + F2", "Insert > Derived Curve > Bridge...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "C", "Composite Curve...", "UG_MODELING_COMPOSITE_CURVE", "Composite curve (1st)", "Ctrl + Alt + F3", "Insert > Derived Curve > Composite Curve...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "D", "Divide... (Curve)", "UG_EDIT_CURVE_DIVIDE", "Divide (1st, matches F7)", "Ctrl + Alt + F4", "Edit > Curve > Divide...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "E", "Offset 3D Curve...", "UG_CURVE_OFFSET_3D_CURVE", "offset 3D curvE", "Ctrl + Alt + F5", "Insert > Derived Curve > Offset 3D Curve...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "F", "Offset in Face...", "UG_CURVE_OFFSET_FACE", "offset in Face (1st)", "Ctrl + Alt + F6", "Insert > Derived Curve > Offset in Face...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "G", "Section Curve...", "UG_CURVE_SECTION", "section curve (G)", "Ctrl + Alt + F7", "Insert > Derived Curve > Section Curve...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "I", "Intersection Curve...", "UG_CURVE_INTERSECT", "Intersection (1st, matches F3/F4)", "Ctrl + Alt + F9", "Insert > Derived Curve > Intersection Curve...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "J", "Combined Projection...", "UG_CURVE_COMBINE", "combined proJection", "Ctrl + Alt + F10", "Insert > Derived Curve > Combined Projection...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "K", "Text... (Curve)", "UG_CURVE_TEXT", "text (K)", "Ctrl + Alt + F11", "Insert > Curve > Text...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "M", "Isoparametric Curve...", "UG_CURVE_ISOPARAMETRIC", "isoparaMetric", "Ctrl + Alt + F12", "Insert > Derived Curve > Isoparametric Curve...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "N", "Point Set...", "UG_CURVE_POINT_SET", "poiNt set", "Ctrl + Shift + F13", "Insert > Datum/Point > Point Set...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "O", "Offset... (Derived Curve)", "UG_CURVE_OFFSET", "Offset (1st, matches F5/F7)", "Ctrl + Shift + F14", "Insert > Derived Curve > Offset...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "P", "Project...", "UG_CURVE_PROJECT", "Project curve (1st)", "Ctrl + Shift + F15", "Insert > Derived Curve > Project...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "R", "Circular Blend Curve...", "UG_CURVE_CIRCULAR_BLEND", "ciRcular blend", "Ctrl + Shift + F16", "Insert > Derived Curve > Circular Blend Curve...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "S", "Studio Spline...", "UG_CURVE_STUDIO_SPLINE", "Studio spline (1st)", "Ctrl + Shift + F17", "Insert > Curve > Studio Spline...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "T", "Trim... (Curve)", "UG_EDIT_CURVE_TRIM", "Trim (1st, matches F4)", "Ctrl + Shift + F18", "Edit > Curve > Trim...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "U", "Curve on Surface...", "UG_CURVE_ON_SURFACE", "curve on sUrface (2nd)", "Ctrl + Shift + F19", "Insert > Curve > Curve on Surface...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "V", "Extract Virtual Curve...", "UG_CURVE_VIRTUAL", "Virtual curve (1st)", "Ctrl + Shift + F20", "Insert > Derived Curve > Extract Virtual Curve...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "W", "WAVE Geometry Linker...", "UG_ASSY_WAVE_LINKER", "WAVE Linker (all layers)", "Ctrl + Shift + F21", "Insert > Associative Copy > WAVE Geometry Linker...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F6", "X", "X-Form... (Curve)", "UG_MODELING_EDIT_FF_POLE_CURVE", "X-Form (1st, matches F7)", "Ctrl + Shift + F22", "Edit > Curve > X-Form...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F7", "A", "Best Fit...", "UG_MODELING_ALIGN_FACE_BF", "Align: Best Fit (1st)", "Ctrl + Shift + Alt + F5", "Edit > Align > Best Fit...", "CHANGED", "Moved F4 (6) \u2192 F7 (A) | Shortcut: Ctrl + Shift + Alt + F5 (eliminates number key)"], ["F7", "B", "Delete Body...", "UG_MODELING_DELETEBODY", "delete Body (1st)", "Ctrl + Shift + Alt + F7", "Insert > Trim > Delete Body...", "CHANGED", "Moved F4 (4) \u2192 F7 (B) | Shortcut: Ctrl + Shift + Alt + F7 (eliminates number key)"], ["F7", "D", "Divide Face...", "UG_MODELING_DIVIDEFACE_FEATURE", "Divide (1st, matches F6)", "Ctrl + Shift + Alt + F1", "Insert > Trim > Divide Face...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F7", "E", "Assign Materials...", "UG_MATERIAL_ASSIGN", "matErials (4th letter)", "Ctrl + Shift + Alt + F11", "Tools > Materials > Assign Materials...", "CHANGED", "Moved F4 (7) \u2192 F7 (E) | Shortcut: Ctrl + Shift + Alt + F11 (eliminates number key)"], ["F7", "F", "Fill Surface...", "UG_MODELING_FF_FILL_HOLE", "Fill surface (1st)", "Ctrl + Shift + Alt + F2", "Insert > Surface > Fill Surface...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F7", "I", "I-Form...", "UG_MODELING_EDIT_FF_IFORM", "I-Form (1st)", "Ctrl + Shift + Alt + F3", "Edit > Surface > I-Form...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F7", "O", "Offset Surface...", "UG_MODELING_FF_OFFSET", "Offset (1st, matches F5/F6)", "Ctrl + Shift + Alt + F6", "Insert > Offset/Scale > Offset Surface...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F7", "P", "Point Set to Point Set...", "UG_MODELING_ALIGN_FACE_P2P", "Point set to point set (1st)", "Ctrl + Shift + Alt + F12", "Edit > Align > Point Set to Point Set...", "CHANGED", "Moved F4 (5) \u2192 F7 (P) | Shortcut: Ctrl + Shift + Alt + F12 (eliminates number key)"], ["F7", "S", "Swept...", "UG_MODELING_FF_SWEPT", "Swept (1st)", "Ctrl + Shift + Alt + F8", "Insert > Sweep > Swept...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F7", "T", "Thicken...", "UG_MODELING_FF_THICKEN", "Thicken (1st)", "Ctrl + Shift + Alt + F4", "Insert > Offset/Scale > Thicken...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F7", "W", "WAVE Geometry Linker...", "UG_ASSY_WAVE_LINKER", "WAVE Linker (all layers)", "Ctrl + Shift + Alt + F9", "Insert > Associative Copy > WAVE Geometry Linker...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F7", "X", "X-Form... (Surface)", "UG_MODELING_EDIT_FF_POLE", "X-Form (1st, matches F6)", "Ctrl + Shift + Alt + F10", "Edit > Surface > X-Form...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "A", "Add Component...", "UG_ASSY_ADD_COMPONENT", "Add component (1st)", "Alt + Shift + F1", "Assemblies > Components > Add Component...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "B", "Promote Body...", "UG_MODELING_PROM_FEAT", "promote Body (1st)", "Alt + Shift + F2", "Insert > Associative Copy > Promote Body...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "C", "Assembly Constraints...", "UG_ASSY_CONSTRAINTS", "assembly Constraints (1st)", "Alt + Shift + F3", "Assemblies > Component Position > Assembly Constraints...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "D", "Assembly Constraint: Distance", "UG_ASSY_CONSTRAINT_DISTANCE", "Distance constraint (1st)", "Alt + Shift + F4", "Assembly Constraints > Distance (or Command Finder)", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "E", "Assembly Constraint: Center", "UG_ASSY_CONSTRAINT_CENTER", "cEnter constraint (2nd)", "Alt + Shift + F5", "Assembly Constraints > Center (or Command Finder)", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "F", "Show Degrees of Freedom", "UG_ASSY_SHOW_DOF", "degrees of Freedom (1st)", "Alt + Shift + F6", "Assemblies > Component Position > Show Degrees of Freedom", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "G", "Assembly Constraint: Angle", "UG_ASSY_CONSTRAINT_ANGLE", "anGle constraint (3rd)", "Alt + Shift + F7", "Assembly Constraints > Angle (or Command Finder)", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "K", "Find Work Part", "UG_ANT_FIND_WORK_PART", "find worK part (4th)", "Alt + Shift + F10", "Tools > Assembly Navigator > Find Work Part", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "L", "Pack All", "UG_ANT_TREE_SET_PACK_ALL", "pack alL", "Alt + Shift + F11", "Tools > Assembly Navigator > Pack All", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "M", "Move Component...", "UG_ASSY_MOVE_COMPONENT", "Move (1st, matches F4/F5)", "Alt + Shift + F12", "Assemblies > Component Position > Move Component...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "N", "Find in Navigator", "UG_SEL_FIND_IN_NAV", "find in Navigator (matches F2)", "Ctrl + Shift + F1", "Selection > Find in Navigator", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "O", "Assembly Constraint: Concentric", "UG_ASSY_CONSTRAINT_CONCENTRIC", "cOncentric constraint (2nd)", "Ctrl + Shift + F2", "Assembly Constraints > Concentric (or Command Finder)", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "P", "Pattern Component...", "UG_ASSY_PATTERN_COMPONENT", "Pattern (1st, matches F4/F5)", "Ctrl + Shift + F3", "Assemblies > Components > Pattern Component...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "Q", "Unsuppress Component", "UG_ASSY_UNSUPPRESS_COMPONENT", "Unsuppress (matches F4)", "Ctrl + Shift + F4", "Assemblies > Components > Unsuppress Component", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "R", "Replace Component...", "UG_ASSY_REPLACE_COMPONENT", "Replace (1st, matches F5)", "Ctrl + Shift + F5", "Assemblies > Components > Replace Component...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "S", "Suppress Component", "UG_ASSY_SUPPRESS_COMPONENT", "Suppress (1st, matches F4)", "Ctrl + Shift + F6", "Assemblies > Components > Suppress Component", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "T", "Assembly Constraint: Touch / Align", "UG_ASSY_CONSTRAINT_TOUCH", "Touch / Align (1st)", "Ctrl + Shift + F7", "Assembly Constraints > Touch Align (or Command Finder)", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "U", "Make Unique...", "UG_ASSY_MAKE_UNIQUE", "make Unique (1st)", "Ctrl + Shift + F8", "Assemblies > Components > Make Unique...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "V", "Reference Sets...", "UG_ASSY_REFERENCE_SETS", "reference sets (V)", "Ctrl + Shift + F9", "Format > Reference Sets...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "W", "WAVE Geometry Linker...", "UG_ASSY_WAVE_LINKER", "WAVE Linker (all layers)", "Ctrl + Shift + F10", "Insert > Associative Copy > WAVE Geometry Linker...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "Y", "Select Similar Components...", "UG_SEL_SELECT_SIMILAR", "similar components (Y)", "Ctrl + Shift + F11", "Selection > Select Similar Components...", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"], ["F8", "Z", "Unpack All", "UG_ANT_TREE_SET_UNPACK_ALL", "unpack all (Z)", "Ctrl + Shift + F12", "Tools > Assembly Navigator > Unpack All", "UNCHANGED", "No change from v3 \u2014 keep existing NX binding"]];
+
+const LAYERS_INFO = {
+  "ALL": {
+    pill: "All Layers",
+    dot: "#0891b2",
+    title: "All Layers — Complete Keychron C1 Pro 8K & NX 2306 Keymap",
+    mod: "100% Letter Keys | Editable Table"
+  },
+  "F1": {
+    pill: "F1 · Base / Default",
+    dot: "#64748b",
+    title: "F1 — Base / Default Windows Layer (White RGB | Native NX Shortcuts Intact)",
+    mod: "No Macro Modifiers (Standard QWERTY + Native NX Defaults)"
+  },
+  "F2": {
+    pill: "F2 · View & Selection",
+    dot: "#3b82f6",
+    title: "F2 — View, Display & Selection (Blue RGB | Modifier: Ctrl + Alt + [Key])",
+    mod: "Ctrl + Alt + [Key]"
+  },
+  "F3": {
+    pill: "F3 · Sketch & Constraints",
+    dot: "#06b6d4",
+    title: "F3 — Sketch, Snaps & Constraints (Cyan RGB | Modifier: Ctrl + Shift + Alt + [Key])",
+    mod: "Ctrl + Shift + Alt + [Key]"
+  },
+  "F4": {
+    pill: "F4 · Modeling",
+    dot: "#10b981",
+    title: "F4 — 3D Solid & Feature Modeling (Green RGB | Modifier: Alt + Shift + [Key])",
+    mod: "Alt + Shift + [Key]"
+  },
+  "F5": {
+    pill: "F5 · Synchronous",
+    dot: "#eab308",
+    title: "F5 — Synchronous Modeling (Yellow RGB | Modifier: Ctrl + Shift + [Key])",
+    mod: "Ctrl + Shift + [Key]"
+  },
+  "F6": {
+    pill: "F6 · Curve",
+    dot: "#f97316",
+    title: "F6 — 3D Curves & Derived Curves (Orange RGB | Ctrl+Alt+F1..F12 / Ctrl+Shift+F13..F22)",
+    mod: "Ctrl + Alt + F1..F12 (A–M) | Ctrl + Shift + F13..F22 (N–X)"
+  },
+  "F7": {
+    pill: "F7 · Surface",
+    dot: "#ec4899",
+    title: "F7 — Surfacing, Sheet Bodies & Prep (Magenta RGB | Modifier: Ctrl + Shift + Alt + F1..F12)",
+    mod: "Ctrl + Shift + Alt + F1..F12"
+  },
+  "F8": {
+    pill: "F8 · Assembly",
+    dot: "#a855f7",
+    title: "F8 — Assemblies & WAVE Linking (Purple RGB | Alt+Shift+F1..F12 & Ctrl+Shift+F1..F12)",
+    mod: "Alt + Shift + F1..F12 (A–M) | Ctrl + Shift + F1..F12 (N–Z)"
+  }
+};
+
+const LAYER_ORDER = ["ALL", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"];
+const EDITABLE_LAYERS = ["F2", "F3", "F4", "F5", "F6", "F7", "F8"];
+
+let activeLayer = "ALL";
+let statusFilter = "ALL";
+let isEditing = false;
+
+// Theme persistence (Day Mode default)
+const THEME_KEY = "nx2306_checklist_theme_v2";
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.getElementById("themeToggle").innerHTML = t === "light" ? "&#9790;" : "&#9728;";
+  localStorage.setItem(THEME_KEY, t);
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") || "light";
+  applyTheme(cur === "light" ? "dark" : "light");
+}
+applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
+// Load customized table + bound state from localStorage if available
+const DATA_KEY = "nx2306_editable_items_v4";
+let savedItems = JSON.parse(localStorage.getItem(DATA_KEY) || "null");
+
+let ITEMS = (savedItems && Array.isArray(savedItems) ? savedItems : DEFAULT_DATA.map(r => ({
+  layer: r[0],
+  key: r[1],
+  cmd: r[2],
+  nxid: r[3],
+  cue: r[4],
+  shortcut: r[5],
+  menu: r[6],
+  changeStatus: r[7] || "UNCHANGED",
+  remark: r[8] || "",
+  bound: !!r[9]
+})));
+
+function saveItems() {
+  localStorage.setItem(DATA_KEY, JSON.stringify(ITEMS));
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function toggleEditMode() {
+  isEditing = !isEditing;
+  document.body.classList.toggle("is-editing", isEditing);
+  const btn = document.getElementById("editToggleBtn");
+  btn.classList.toggle("active-edit", isEditing);
+  btn.innerHTML = isEditing ? "&#10003; Done Editing" : "&#9998; Edit Table";
+  document.getElementById("editModeIndicator").style.display = isEditing ? "inline-block" : "none";
+  document.getElementById("addRowBtn").style.display = (isEditing && activeLayer !== "F1") ? "inline-flex" : "none";
+  document.getElementById("delColHeader").style.display = isEditing ? "table-cell" : "none";
+  renderTable();
+}
+
+function suggestShortcut(layer, key) {
+  const k = (key || "").toUpperCase();
+  if (!k) return "";
+  if (layer === "F2") return `Ctrl + Alt + ${k}`;
+  if (layer === "F3") return `Ctrl + Shift + Alt + ${k}`;
+  if (layer === "F4") return `Alt + Shift + ${k}`;
+  if (layer === "F5") return `Ctrl + Shift + ${k}`;
+  return null; // F6-F8 use F1-F22 slots, keep existing unless user edits
+}
+
+function updateField(idx, field, val) {
+  if (field === "key") {
+    val = val.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 1);
+    ITEMS[idx].key = val;
+    const autoSc = suggestShortcut(ITEMS[idx].layer, val);
+    if (autoSc) ITEMS[idx].shortcut = autoSc;
+    ITEMS[idx].changeStatus = "CHANGED";
+    if (!ITEMS[idx].remark || ITEMS[idx].remark.startsWith("No change")) {
+      ITEMS[idx].remark = `Custom edited (${ITEMS[idx].layer} + ${val})`;
+    }
+    saveItems();
+    renderTable();
+    return;
+  }
+  if (field === "layer") {
+    ITEMS[idx].layer = val;
+    const autoSc = suggestShortcut(val, ITEMS[idx].key);
+    if (autoSc) ITEMS[idx].shortcut = autoSc;
+    ITEMS[idx].changeStatus = "CHANGED";
+    saveItems();
+    renderPills();
+    renderTable();
+    return;
+  }
+  ITEMS[idx][field] = val;
+  if (field !== "bound" && field !== "remark") {
+    ITEMS[idx].changeStatus = "CHANGED";
+  }
+  saveItems();
+  updateCounters();
+}
+
+function addNewRow() {
+  const targetLayer = activeLayer === "ALL" || activeLayer === "F1" ? "F4" : activeLayer;
+  const sc = suggestShortcut(targetLayer, "Q") || "Alt + Shift + F8";
+  ITEMS.unshift({
+    layer: targetLayer,
+    key: "Q",
+    cmd: "New Custom NX Command...",
+    nxid: "UG_CUSTOM_CMD",
+    cue: "Custom mnemonic use",
+    shortcut: sc,
+    menu: "Insert > Custom Menu Path...",
+    changeStatus: "CHANGED",
+    remark: "Custom added row",
+    bound: false
+  });
+  saveItems();
+  renderPills();
+  renderTable();
+  showToast(`Added new editable row to ${targetLayer}!`);
+}
+
+function deleteRow(idx) {
+  if (!confirm(`Delete "${ITEMS[idx].cmd}" from the table?`)) return;
+  ITEMS.splice(idx, 1);
+  saveItems();
+  renderPills();
+  renderTable();
+  showToast("Row deleted.");
+}
+
+function resetEditsToDefault() {
+  if (!confirm("Reset all table edits, custom rows, and checkboxes back to original v4 defaults?")) return;
+  localStorage.removeItem(DATA_KEY);
+  ITEMS = DEFAULT_DATA.map(r => ({
+    layer: r[0],
+    key: r[1],
+    cmd: r[2],
+    nxid: r[3],
+    cue: r[4],
+    shortcut: r[5],
+    menu: r[6],
+    changeStatus: r[7] || "UNCHANGED",
+    remark: r[8] || "",
+    bound: false
+  }));
+  renderPills();
+  renderTable();
+  showToast("Restored original v4 keymap.");
+}
+
+function setStatusFilter(val) {
+  statusFilter = val;
+  ["ALL", "UNBOUND", "BOUND"].forEach(k => {
+    document.getElementById("seg-" + k).classList.toggle("active", k === val);
+  });
+  renderTable();
+}
+
+function toggleSortChecked() {
+  const sel = document.getElementById("sortSelect");
+  sel.value = sel.value === "CHECKED_TOP_UNCHECKED_BOTTOM"
+    ? "UNCHECKED_TOP_CHECKED_BOTTOM"
+    : "CHECKED_TOP_UNCHECKED_BOTTOM";
+  renderTable();
+}
+
+function setLayer(layerId) {
+  activeLayer = layerId;
+  const info = LAYERS_INFO[layerId];
+  document.getElementById("layerDot").style.background = info.dot;
+  document.getElementById("layerHeading").textContent = info.title;
+  document.getElementById("layerModBadge").textContent = info.mod;
+  document.getElementById("mainCardPanel").style.borderLeftColor = info.dot;
+
+  const isF1 = layerId === "F1";
+  document.getElementById("f1InfoBox").style.display = isF1 ? "block" : "none";
+  document.getElementById("tableWrap").style.display = isF1 ? "none" : "block";
+  document.getElementById("markLayerBtn").style.display = isF1 ? "none" : "inline-flex";
+  document.getElementById("unmarkLayerBtn").style.display = isF1 ? "none" : "inline-flex";
+  document.getElementById("addRowBtn").style.display = (isEditing && !isF1) ? "inline-flex" : "none";
+
+  renderPills();
+  renderTable();
+}
+
+function renderPills() {
+  const box = document.getElementById("layerPills");
+  box.innerHTML = LAYER_ORDER.map(lid => {
+    const info = LAYERS_INFO[lid];
+    const activeCls = activeLayer === lid ? "active" : "";
+    if (lid === "F1") {
+      return `<button class="layer-pill ${activeCls}" onclick="setLayer('F1')">
+        <span class="dot" style="background:${info.dot}"></span>
+        <span>${info.pill}</span>
+      </button>`;
+    }
+    const subset = lid === "ALL" ? ITEMS : ITEMS.filter(x => x.layer === lid);
+    const bCount = subset.filter(x => x.bound).length;
+    const dotHtml = lid === "ALL" ? "" : `<span class="dot" style="background:${info.dot}"></span>`;
+    return `<button class="layer-pill ${activeCls}" onclick="setLayer('${lid}')">
+      ${dotHtml}
+      <span>${info.pill}</span>
+      <span class="pill-count">${bCount}/${subset.length}</span>
+    </button>`;
+  }).join("");
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function renderTable() {
+  updateCounters();
+  if (activeLayer === "F1") return;
+
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const sortMode = document.getElementById("sortSelect").value;
+
+  let indexed = ITEMS.map((item, idx) => ({ ...item, _idx: idx }));
+
+  let filtered = indexed.filter(item => {
+    if (activeLayer !== "ALL" && item.layer !== activeLayer) return false;
+    if (statusFilter === "BOUND" && !item.bound) return false;
+    if (statusFilter === "UNBOUND" && item.bound) return false;
+    if (q) {
+      const hay = `${item.layer} ${item.key} ${item.cmd} ${item.nxid} ${item.cue} ${item.shortcut} ${item.menu} ${item.remark}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!isEditing) {
+    filtered.sort((a, b) => {
+      if (sortMode === "CHECKED_TOP_UNCHECKED_BOTTOM") {
+        if (a.bound !== b.bound) return a.bound ? -1 : 1;
+        return a._idx - b._idx;
+      }
+      if (sortMode === "UNCHECKED_TOP_CHECKED_BOTTOM") {
+        if (a.bound !== b.bound) return a.bound ? 1 : -1;
+        return a._idx - b._idx;
+      }
+      if (sortMode === "LAYER_KEY") {
+        const cmp = a.layer.localeCompare(b.layer);
+        return cmp !== 0 ? cmp : a.key.localeCompare(b.key);
+      }
+      if (sortMode === "CMD_AZ") {
+        return a.cmd.localeCompare(b.cmd);
+      }
+      return a._idx - b._idx;
+    });
+  }
+
+  const tbody = document.getElementById("cmdBody");
+  tbody.innerHTML = filtered.map(item => {
+    const idx = item._idx;
+    const lDot = LAYERS_INFO[item.layer]?.dot || "#0891b2";
+    const remarkCls = item.changeStatus === "CHANGED" ? "remark-changed" : "remark-ok";
+
+    if (isEditing) {
+      const layerOpts = EDITABLE_LAYERS.map(l => `<option value="${l}" ${item.layer === l ? "selected" : ""}>${l}</option>`).join("");
+      return `<tr class="${item.bound ? "bound-row" : ""}">
+        <td><input type="checkbox" ${item.bound ? "checked" : ""} onchange="toggleBound(${idx}, this.checked)" /></td>
+        <td><select class="cell-select" onchange="updateField(${idx}, 'layer', this.value)">${layerOpts}</select></td>
+        <td><input class="cell-input key-edit" type="text" maxlength="1" value="${escapeHtml(item.key)}" onchange="updateField(${idx}, 'key', this.value)" /></td>
+        <td>
+          <input class="cell-input" style="font-weight:700; margin-bottom:4px;" type="text" value="${escapeHtml(item.cmd)}" oninput="updateField(${idx}, 'cmd', this.value)" placeholder="Command Name" />
+          <input class="cell-input mono" type="text" value="${escapeHtml(item.nxid)}" oninput="updateField(${idx}, 'nxid', this.value)" placeholder="UG_INTERNAL_ID" />
+        </td>
+        <td><input class="cell-input" type="text" value="${escapeHtml(item.cue)}" oninput="updateField(${idx}, 'cue', this.value)" placeholder="Use / Mnemonic" /></td>
+        <td><input class="cell-input mono" type="text" value="${escapeHtml(item.shortcut)}" oninput="updateField(${idx}, 'shortcut', this.value)" placeholder="NX Shortcut" /></td>
+        <td><input class="cell-input mono" type="text" value="${escapeHtml(item.menu)}" oninput="updateField(${idx}, 'menu', this.value)" placeholder="Menu Location" /></td>
+        <td><input class="cell-input" type="text" value="${escapeHtml(item.remark)}" oninput="updateField(${idx}, 'remark', this.value)" placeholder="Notes / Remarks" /></td>
+        <td><button class="del-row-btn" onclick="deleteRow(${idx})" title="Delete row">&times;</button></td>
+      </tr>`;
+    }
+
+    return `<tr class="${item.bound ? "bound-row" : ""}">
+      <td><input type="checkbox" ${item.bound ? "checked" : ""} onchange="toggleBound(${idx}, this.checked)" /></td>
+      <td><span class="layer-tag"><span class="dot" style="background:${lDot}"></span>${escapeHtml(item.layer)}</span></td>
+      <td><span class="keycap">${escapeHtml(item.key)}</span></td>
+      <td>
+        <span class="cmd-title">${escapeHtml(item.cmd)}</span>
+        <span class="cmd-id">${escapeHtml(item.nxid)}</span>
+      </td>
+      <td class="cue-text">${escapeHtml(item.cue)}</td>
+      <td><span class="shortcut-code">${escapeHtml(item.shortcut)}</span></td>
+      <td class="menu-loc">${escapeHtml(item.menu)}</td>
+      <td><span class="remark-badge ${remarkCls}">${escapeHtml(item.remark)}</span></td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="${isEditing ? 9 : 8}" style="text-align:center; padding:28px; color:var(--muted);">No commands match your search or filter.</td></tr>`;
+}
+
+function toggleBound(idx, checked) {
+  ITEMS[idx].bound = checked;
+  saveItems();
+  renderPills();
+  renderTable();
+}
+
+function markCurrentLayerBound(flag) {
+  ITEMS.forEach(x => {
+    if (activeLayer === "ALL" || x.layer === activeLayer) x.bound = flag;
+  });
+  saveItems();
+  renderPills();
+  renderTable();
+  showToast(flag ? "Marked layer commands as bound!" : "Unmarked layer commands.");
+}
+
+function updateCounters() {
+  document.getElementById("totalCountBadge").textContent = `${ITEMS.length} Commands`;
+  const totalBound = ITEMS.filter(x => x.bound).length;
+  const pct = ITEMS.length ? Math.round((totalBound / ITEMS.length) * 100) : 0;
+  document.getElementById("progressText").textContent = `${totalBound} / ${ITEMS.length} (${pct}%)`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+
+  if (activeLayer === "F1") {
+    document.getElementById("layerBoundBadge").textContent = "Native Windows / NX Default Layer";
+  } else {
+    const subset = activeLayer === "ALL" ? ITEMS : ITEMS.filter(x => x.layer === activeLayer);
+    const subBound = subset.filter(x => x.bound).length;
+    document.getElementById("layerBoundBadge").textContent = `${subBound} / ${subset.length} bound`;
+  }
+}
+
+// Build a standalone self-contained HTML string with the user's current edits baked in
+function buildBakedHtmlString() {
+  const bakedArray = ITEMS.map(x => [
+    x.layer, x.key, x.cmd, x.nxid, x.cue, x.shortcut, x.menu, x.changeStatus, x.remark, x.bound ? 1 : 0
+  ]);
+  const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  // Reset any active edit-mode UI classes in the exported snapshot and bake DEFAULT_DATA
+  let cleanHtml = docHtml
+    .replace('class="is-editing"', '')
+    .replace('id="embedModal" class="modal-backdrop open"', 'id="embedModal" class="modal-backdrop"');
+  cleanHtml = cleanHtml.replace(
+    /const DEFAULT_DATA = \[.*?\];/s,
+    () => `const DEFAULT_DATA = ${JSON.stringify(bakedArray)};`
+  );
+  return cleanHtml;
+}
+
+function openEmbedModal() {
+  document.getElementById("embedCodeArea").value = buildBakedHtmlString();
+  document.getElementById("embedModal").classList.add("open");
+}
+
+function closeEmbedModal() {
+  document.getElementById("embedModal").classList.remove("open");
+}
+
+function copyEmbedCode() {
+  const area = document.getElementById("embedCodeArea");
+  area.select();
+  navigator.clipboard.writeText(area.value).then(() => {
+    showToast("Copied self-contained HTML for Google Sites / Canva!");
+  }).catch(() => {
+    document.execCommand("copy");
+    showToast("Copied self-contained HTML for Google Sites / Canva!");
+  });
+}
+
+function downloadBakedHtml() {
+  const htmlStr = buildBakedHtmlString();
+  const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  a.click();
+  showToast("Downloaded updated index.html with your edits baked in!");
+}
+
+function exportCsv() {
+  const headers = ["Bound", "Layer", "Key", "NX Command", "Internal ID", "Use / Mnemonic Cue", "NX Shortcut Sent", "NX 2306 Menu Location", "Remarks"];
+  const rows = ITEMS.map(x => [
+    x.bound ? "Yes" : "No",
+    x.layer,
+    x.key,
+    x.cmd,
+    x.nxid,
+    x.cue,
+    x.shortcut,
+    x.menu,
+    x.remark
+  ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+  const csv = [headers.join(","), ...rows].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "nx2306_keychron_keymap.csv";
+  a.click();
+  showToast("Exported CSV for Canva / Google Sheets!");
+}
+
+renderPills();
+renderTable();
+</script>
+</body>
+</html>
